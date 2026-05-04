@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AJAX Search</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<input type="text" id="search" placeholder="Search...">
+<div id="result"></div>
+
+<script>
+$("#search").keyup(function(){
+  let val = $(this).val();
+
+  $.ajax({
+    url: "search.php",
+    method: "GET",
+    data: { q: val },
+    success: function(data){
+      $("#result").html(data);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
